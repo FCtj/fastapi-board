@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+
+<div class="post-info">
+    <span>작성자: {{ post.user.username }}</span>
+    <span>작성일: {{ post.created_at | datetime_format("%Y-%m-%d %H:%M") }}</span>
+    <span>수정일: {{ post.updated_at | datetime_format("%Y-%m-%d %H:%M") }}</span>
+</div>
+
+<div class="post-content">
+    {{ post.content }}
+</div>
+
+<div class="bottom-menu">
+    <a href="{{ url_for('board_list') }}">목록으로</a>
+
+    {% if current_user and post.user_id == current_user.id %}
+        <a href="{{ url_for('edit_form', post_id=post.id) }}">수정</a>
+
+        <form action="{{ url_for('delete_post', post_id=post.id) }}" method="post" class="inline-form"
+              onsubmit="return confirm('정말 삭제하시겠습니까?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button type="submit">삭제</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

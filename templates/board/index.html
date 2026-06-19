@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}게시판{% endblock %}
+
+{% block content %}
+<h1>게시판</h1>
+{% if error %}
+    <div class="error-message">{{ error }}</div>
+{% endif %}
+{% if flash %}
+    <div class="flash-message">{{ flash }}</div>
+{% endif %}
+<div class="top-menu">
+    {% if current_user %}
+        <p>안녕하세요, {{ current_user.username }}님!</p>
+        <a href="{{ url_for('logout') }}">로그아웃</a>
+        <a href="{{ url_for('write_form') }}">글쓰기</a>
+    {% else %}
+        <a href="{{ url_for('login_form') }}">로그인</a>
+        <a href="{{ url_for('signup_form') }}">회원가입</a>
+    {% endif %}
+</div>
+
+<form action="{{ url_for('board_list') }}" method="get" class="search-form">
+    <input type="text" name="keyword" value="{{ keyword }}" placeholder="검색어를 입력하세요">
+    <button type="submit">검색</button>
+</form>
+<table>
+    <thead>
+        <tr>
+            <th>번호</th>
+            <th>제목</th>
+            <th>작성자</th>
+            <th>작성일</th>
+            <th>수정일</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if posts %}
+            {% for post in posts %}
+            <tr>
+                <td>{{ post.id }}</td>
+                <td>
+                    <a href="{{ url_for('board_detail', post_id=post.id )}}">{{ post.title }}</a>
+                </td>
+                <td>{{ post.user.username }}</td>
+                <td>{{ post.created_at | datetime_format }}</td>
+                <td>{{ post.updated_at | datetime_format }}</td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="5">등록된 게시글이 없습니다.</td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
+
+<div class="pagination">
+    {% if page > 1 %}
+        <a href="{{ url_for('board_list') }}?keyword={{ keyword|urlencode }}&page={{ page - 1 }}">이전</a>"
+    {% endif %}
+
+    {% if total_pages > 0%}
+        {% for p in range(1, total_pages + 1) %}
+            {% if p == page %}
+                <strong>{{ p }}</strong>
+            {% else %}
+                <a href="{{ url_for('board_list') }}?keyword={{ keyword|urlencode }}&page={{ p }}">{{ p }}</a>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    {% if page < total_pages %}
+        <a href="{{ url_for('board_list') }}?keyword={{ keyword|urlencode }}&page={{ page + 1 }}">다음</a>
+    {% endif %}
+</div>
+{% endblock %}

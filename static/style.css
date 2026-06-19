@@ -1,0 +1,187 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 900px;
+    margin: 50px auto;
+    background-color: white;
+    padding: 30px;
+    border: 1px solid #ddd;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+.top-menu {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.top-menu a {
+    text-decoration: none;
+    background-color: #333;
+    color: white;
+    padding: 8px 14px;
+
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border-bottom: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+td:nth-child(2){
+    text-align: left;
+}
+
+.post-info {
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 14px;
+}
+
+.post-info span {
+    margin-right: 15px;
+}
+
+.post-content {
+    min-height: 200px;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    padding: 30px 0;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.bottom-menu a {
+    text-decoration: none;
+    background-color: #333;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 4px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+}
+
+button {
+    background-color: #333;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.bottom-menu button {
+    margin-right: 8px;
+}
+
+.inline-form {
+    display: inline;
+}
+.inline-form button {
+    margin-left: 5px;
+}
+
+.pagination {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.pagination a,
+.pagination strong {
+    display: inline-block;
+    margin: 0 3px;
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    text-decoration: none;
+    color: #333;
+    border-radius: 4px;
+}
+
+.pagination strong {
+    background-color: #333;
+    color: white;
+}
+
+.search-form {
+    margin-bottom: 20px;
+    text-align: right;
+}
+.search-form input {
+    width: 250px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.search-form button {
+    padding: 8px 14px;
+}
+
+.error-message {
+    background-color: #ffecec;
+    border: 1px solid #ffb3b3;
+    padding: 10px;
+    margin-bottom: 20px;
+    color: #b00020;
+}
+
+.flash-message {
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #b7e4c7;
+    background-color: #e9fbe9;
+    color: #1b7f3a;
+}
+
+.flash-message.error {
+    border-color: #ffb3b3;
+    background-color: #ffecec;
+    color: #b00020;
+}
+
+.flash-message.success {
+    border-color: #b7e4c7;
+    background-color: #e9fbe9;
+    color: #1b7f3a;
+}
+
+.error-page {
+    padding: 30px;
+    border: 1px solid #ddd;
+    background-color: #fafafa;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.error-page p {
+    font-size: 18px;
+    color: #333;
+}
+

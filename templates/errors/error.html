@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}오류{% endblock %}
+
+{% block content %}
+<h1>{{ status_code }} 오류</h1>
+
+<div class="error-page">
+    <p>{{ message }}</p>
+</div>
+
+<div class="bottom-menu">
+    <a href="{{ url_for('board_list') }}">목록으로</a>
+
+    {% if status_code == 401 %}
+        <a href="{{ url_for('login_form') }}">로그인</a>
+    {% endif %}
+</div>
+{% endblock %}
