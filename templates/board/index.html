@@ -4,12 +4,11 @@
 
 {% block content %}
 <h1>게시판</h1>
+
 {% if error %}
     <div class="error-message">{{ error }}</div>
 {% endif %}
-{% if flash %}
-    <div class="flash-message">{{ flash }}</div>
-{% endif %}
+
 <div class="top-menu">
     {% if current_user %}
         <p>안녕하세요, {{ current_user.username }}님!</p>

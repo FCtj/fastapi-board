@@ -15,6 +15,10 @@ from app.services.board_service import (
     check_post_owner,
     BoardServiceError
 )
+from app.services.comment_service import(
+    get_comments_by_post,
+    get_comment_or_404
+)
 from app.templates import templates
 from app.csrf import generate_csrf_token, validate_csrf_token
 from app.validators.board_validator import validate_post_input, validate_search_keyword, validate_page
@@ -88,14 +92,18 @@ def board_detail(
     current_user = Depends(get_current_user)
 ):
     post = get_post_or_404(db, post_id)
+    
+    comments = get_comments_by_post(db, post=post)
 
     flash = get_flash(request)
     csrf_token = generate_csrf_token(request)
+
     return templates.TemplateResponse(
         request=request,
         name="board/detail.html",
         context={
             "post": post,
+            "comments":comments,
             "current_user": current_user,
             "flash": flash,
             "csrf_token":csrf_token,
